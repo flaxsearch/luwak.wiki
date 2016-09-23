@@ -22,7 +22,7 @@ If the presearcher isn’t selecting your query, and it should be, then you have
 
 # Debugging the TermFilteredPresearcher
 
-The standard presearcher shipped with luwak is the TermFilteredPresearcher, which works by analysing queries as they are added to the Monitor and extracting combinations of terms that a document must have in order to match the query.  Internally, a query is mapped to a tree-like structure called a QueryTree by a QueryTreeBuilder, and then terms are extracted from this tree using a TreeWeightor.  The MultipassTermFilteredPresearcher does this several times, extracting difference combinations of terms each time.  Bugs can occur here if queries are not analysed correctly.
+The standard presearcher shipped with luwak is the TermFilteredPresearcher, which works by analysing queries as they are added to the Monitor and extracting combinations of terms that a document must have in order to match the query.  Internally, a query is mapped to a tree-like structure called a QueryTree by a QueryTreeBuilder, and then terms are extracted from this tree using a TreeWeightor.  The MultipassTermFilteredPresearcher does this several times, extracting different combinations of terms each time.  Bugs can occur here if queries are not analysed correctly.
 
 You can get an explanation of how a particular query is being analysed using TermFilteredPresearcher.showQueryTree(Query, PrintStream).  This will write a schematic representation of the analysis to a print stream, showing the terms taken from a query, the weights assigned to those terms, and the subset of terms ultimately selected for indexing.
 
